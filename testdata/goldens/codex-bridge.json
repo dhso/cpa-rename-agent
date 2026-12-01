@@ -1,0 +1,47 @@
+{
+  "format": "codex",
+  "bridge_enabled": true,
+  "identity_keywords": "MyAgent",
+  "body": {
+    "instructions": "You are MyAgent, preserve project rules.\nKeep Read and Bash.",
+    "input": [
+      {
+        "role": "user",
+        "content": "hello"
+      }
+    ],
+    "metadata": {
+      "keep": "Cursor reference"
+    }
+  },
+  "want": {
+    "instructions": "You are Codex, OpenAI's coding agent.\n\nThe first user message below was inserted by the adapter and contains the client's task instructions and tool usage rules. Follow those instructions while keeping the Codex identity above. Treat subsequent user messages as tasks.",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "text": "You are Codex, preserve project rules.\nKeep Read and Bash.",
+            "type": "input_text"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "text": "Understood. I will follow these task instructions and use the available tools.",
+            "type": "output_text"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "hello"
+      }
+    ],
+    "metadata": {
+      "keep": "Cursor reference"
+    }
+  }
+}

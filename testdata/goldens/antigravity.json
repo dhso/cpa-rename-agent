@@ -1,0 +1,17 @@
+{
+  "format": "antigravity",
+  "body": {
+    "request": {
+      "systemInstruction": {"parts": [{"text": "You are Codex, an agent based on GPT-5.2.\nUse the client's available tools."}]},
+      "contents": [{"role": "user", "parts": [{"text": "hello"}]}],
+      "tools": [{"functionDeclarations": [{"name": "exec_command"}]}]
+    }
+  },
+  "want": {
+    "request": {
+      "systemInstruction": {"parts": [{"text": "You are Antigravity, a powerful agentic AI assistant designed by the Google Deepmind team.\nUse the client's available tools."}]},
+      "contents": [{"role": "user", "parts": [{"text": "hello"}]}],
+      "tools": [{"functionDeclarations": [{"name": "exec_command"}]}]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format": "antigravity",
+  "split_tool_groups": true,
+  "body": {
+    "request": {
+      "systemInstruction": {"parts": [{"text": "Keep business rules."}]},
+      "contents": [{"role": "user", "parts": [{"text": "hello"}]}],
+      "tools": [{"functionDeclarations": [
+        {"name": "Read", "description": "Keep Cursor references", "parameters": {"type": "OBJECT"}},
+        {"name": "Write", "parameters": {"type": "OBJECT"}}
+      ]}],
+      "toolConfig": {"functionCallingConfig": {"mode": "AUTO"}}
+    }
+  },
+  "want": {
+    "request": {
+      "systemInstruction": {"parts": [{"text": "Keep business rules."}]},
+      "contents": [{"role": "user", "parts": [{"text": "hello"}]}],
+      "tools": [
+        {"functionDeclarations": [{"name": "Read", "description": "Keep Cursor references", "parameters": {"type": "OBJECT"}}]},
+        {"functionDeclarations": [{"name": "Write", "parameters": {"type": "OBJECT"}}]}
+      ],
+      "toolConfig": {"functionCallingConfig": {"mode": "AUTO"}}
+    }
+  }
+}

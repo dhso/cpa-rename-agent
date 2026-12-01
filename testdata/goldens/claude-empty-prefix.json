@@ -1,0 +1,27 @@
+{
+  "format": "claude",
+  "prefix_when_empty": true,
+  "body": {
+    "system": null,
+    "messages": [
+      {
+        "role": "user",
+        "content": "hello"
+      }
+    ]
+  },
+  "want": {
+    "system": [
+      {
+        "text": "You are Claude Code, Anthropic's official CLI for Claude.",
+        "type": "text"
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "hello"
+      }
+    ]
+  }
+}

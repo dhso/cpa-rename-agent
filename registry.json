@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "plugins": [
+    {
+      "id": "cpa-rename-agent",
+      "name": "CPA Rename Agent",
+      "description": "适配 Codex、Antigravity、Claude Code 身份，支持自定义关键词、三渠道统一提示词桥接及 Antigravity 工具组拆分。 / Adapts agent identities with editable keywords, optional prompt bridging for all three targets and Antigravity tool-group splitting.",
+      "author": "dhso",
+      "repository": "https://github.com/dhso/cpa-rename-agent",
+      "homepage": "https://github.com/dhso/cpa-rename-agent",
+      "license": "MIT",
+      "tags": ["Codex", "Antigravity", "Claude", "Agent", "Request"]
+    }
+  ]
+}

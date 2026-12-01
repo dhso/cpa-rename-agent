@@ -1,0 +1,22 @@
+{
+  "format": "codex",
+  "prefix_when_empty": true,
+  "body": {
+    "instructions": null,
+    "input": [
+      {
+        "role": "user",
+        "content": "hello"
+      }
+    ]
+  },
+  "want": {
+    "instructions": "You are Codex, OpenAI's coding agent.",
+    "input": [
+      {
+        "role": "user",
+        "content": "hello"
+      }
+    ]
+  }
+}

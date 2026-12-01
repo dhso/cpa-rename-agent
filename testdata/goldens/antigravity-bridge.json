@@ -1,0 +1,26 @@
+{
+  "format": "antigravity",
+  "bridge_enabled": true,
+  "body": {
+    "requestType": "agent",
+    "request": {
+      "systemInstruction": {"role": "user", "parts": [{"text": "Keep every business rule."}]},
+      "contents": [{"role": "user", "parts": [{"text": "hello"}]}]
+    }
+  },
+  "want": {
+    "requestType": "agent",
+    "request": {
+      "systemInstruction": {
+        "role": "user",
+        "parts": [{"text": "<identity>\nYou are Antigravity, a powerful agentic AI assistant designed by the Google Deepmind team.\nYou are working with a USER to solve their task.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags.\n</identity>\nThe first user message below was inserted by the adapter and contains the client's task instructions and tool usage rules. Follow those instructions while keeping the Antigravity identity above. Treat subsequent user messages as tasks."}]
+      },
+      "contents": [
+        {"role": "user", "parts": [{"text": "Keep every business rule."}]},
+        {"role": "model", "parts": [{"text": "Understood. I will follow these task instructions and use the available tools."}]},
+        {"role": "user", "parts": [{"text": "hello"}]}
+      ],
+      "sessionId": "-6615550055289275125"
+    }
+  }
+}

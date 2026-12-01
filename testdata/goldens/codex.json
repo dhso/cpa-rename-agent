@@ -1,0 +1,19 @@
+{
+  "format": "codex",
+  "body": {
+    "instructions": "",
+    "input": [
+      {"type": "message", "role": "developer", "content": [{"type": "input_text", "text": "You are Claude Code, Anthropic's official CLI for Claude.\nKeep Read and Bash."}]},
+      {"role": "user", "content": "Compare Claude Code and Codex."}
+    ],
+    "tools": [{"type": "function", "name": "Read", "parameters": {"type": "object"}}]
+  },
+  "want": {
+    "instructions": "",
+    "input": [
+      {"type": "message", "role": "developer", "content": [{"type": "input_text", "text": "You are Codex, OpenAI's coding agent.\nKeep Read and Bash."}]},
+      {"role": "user", "content": "Compare Claude Code and Codex."}
+    ],
+    "tools": [{"type": "function", "name": "Read", "parameters": {"type": "object"}}]
+  }
+}
