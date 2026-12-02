@@ -1,4 +1,4 @@
-# cpa-rename-agent
+# rename-agent
 
 用于 **CLIProxyAPI v8（CPA）** 的请求规范化插件。按 CPA 选中的 `codex`、`antigravity`、`claude` 目标适配身份，支持可编辑关键词和三个渠道统一的提示词桥接。
 
@@ -8,7 +8,11 @@
 
 需要支持动态插件的 CPA 构建（CGO），不支持 `no-plugin` 变体。本项目固定编译 SDK 为 `v8.0.35`，并核对了 CPA `v8.1.10` 的 normalizer 接口与 Antigravity 文本合并、会话别名行为；真实宿主和上游仍需联调。
 
-执行 `make build`，将 `bin/cpa-rename-agent.<so|dylib|dll>` 放进 CPA 的 `plugins/<GOOS>/<GOARCH>/` 或 `plugins/`。发布后的压缩包可从 [Releases](https://github.com/dhso/cpa-rename-agent/releases) 下载。
+执行 `make build`，将 `bin/rename-agent.<so|dylib|dll>` 放进 CPA 的 `plugins/<GOOS>/<GOARCH>/` 或 `plugins/`。发布后的压缩包可从 [Releases](https://github.com/dhso/cpa-rename-agent/releases) 下载。
+
+从旧版 `cpa-rename-agent` 升级时，先停止 CPA，将 `plugins.configs.cpa-rename-agent` 下的配置移至 `plugins.configs.rename-agent`，用新版 `rename-agent` 库替换旧的 `cpa-rename-agent` 库后再启动，避免两份插件同时加载。仓库地址与 `store-sources` URL 保持不变。
+
+若旧配置含 `version`，使用上述无版本文件名的库时移除此字段；保留版本锁定时，新库文件须命名为 `rename-agent-v<version>.<so|dylib|dll>`，并将配置中的 `version` 同步更新为新安装版本（不含 `v` 前缀）。
 
 将以下片段合并到 CPA 配置：
 
@@ -17,7 +21,7 @@ plugins:
   enabled: true
   dir: "plugins"
   configs:
-    cpa-rename-agent:
+    rename-agent:
       enabled: true
       priority: 10
       codex_enabled: true

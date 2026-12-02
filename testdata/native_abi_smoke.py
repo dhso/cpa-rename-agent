@@ -69,7 +69,7 @@ def main():
         return json.loads(base64.b64decode(result["Body"])) if result.get("Body") else None
 
     registration = call("plugin.register", {})
-    assert registration["metadata"]["Name"] == "cpa-rename-agent"
+    assert registration["metadata"]["Name"] == "rename-agent"
     assert registration["capabilities"]["request_normalizer"]
     fields = {field["Name"]: field for field in registration["metadata"]["ConfigFields"]}
     for name in ["codex_enabled", "antigravity_enabled", "claude_enabled"]:

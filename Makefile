@@ -1,4 +1,4 @@
-PLUGIN := cpa-rename-agent
+PLUGIN := rename-agent
 # Empty keeps the default compiled into main.version; releases pass the tag without the leading v.
 VERSION ?=
 PYTHON ?= python3

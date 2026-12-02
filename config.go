@@ -9,7 +9,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const pluginID = "cpa-rename-agent"
+const pluginID = "rename-agent"
 
 // version is overridden at release time: -ldflags "-X main.version=<tag without v>".
 var version = "0.1.0"

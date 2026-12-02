@@ -1,4 +1,4 @@
-# cpa-rename-agent 设计
+# rename-agent 设计
 
 ## 目标与边界
 
@@ -93,6 +93,8 @@ Codex 接受字符串或 input_text 片段，字符串 input 可变成原样 use
 prefix_when_empty 的三个目标共用开关语义；Antigravity 的具体写入额外受本节范围校验约束，不创建 sessionId。split_tool_groups 仅对 Antigravity 拆分仅有一个声明字段、含多个具名声明的纯函数组，跳过混合、重复和歧义字段；保留声明顺序和 Raw。处理顺序为拆工具 → 桥接 → 空提示补前缀 → 身份替换。
 
 ## 配置、验证与发布
+
+注册名、registry ID、宿主配置键和库文件基础名统一为 `rename-agent`，发布包采用 `rename-agent_<version>_<goos>_<goarch>.zip`，与 `codex-timezone` 的命名方式一致。仓库和 Go module 路径仍为 `github.com/dhso/cpa-rename-agent`；旧 `cpa-rename-agent` 配置键由宿主管理，升级时须按 README 手动迁移并替换旧库。
 
 配置从默认值完整解析，成功后通过 atomic.Pointer 发布不可变快照；错误保留上一份，不继承前次省略值。宿主 enabled/priority 等字段允许存在。插件不记录请求正文、不出站请求、不维护跨请求会话状态。
 
